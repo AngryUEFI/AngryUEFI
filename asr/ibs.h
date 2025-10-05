@@ -77,6 +77,9 @@ SMP_SAFE void init_ibs_on_core(CoreContext* contex);
 // checks the CPUID entries
 SMP_SAFE BOOLEAN is_ibs_supported();
 
+// set IBS bit in MSR
+SMP_SAFE void enable_ibs();
+
 // represents a single IBS event
 // bits are a bit weird to fit things into 2 quad words
 // primary use case is storing the event type

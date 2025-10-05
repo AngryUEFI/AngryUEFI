@@ -400,6 +400,9 @@ EFI_STATUS send_core_status(CoreContext* context, BOOLEAN is_last_message, Conne
 CoreContext core_contexts[MAX_CORE_COUNT] = {0};
 
 static void init_core_contexts() {
+    // temp hack:
+    // enable IBS on core 0
+    enable_ibs();
     UINTN core_count = get_available_cores();
     for (UINTN i = 0; i < MAX_CORE_COUNT; i++) {
         CoreContext* current = &core_contexts[i];

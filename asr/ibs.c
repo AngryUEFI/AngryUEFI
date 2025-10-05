@@ -11,6 +11,7 @@
 #define IBS_MSR_OP_DATA3 0xC0011037
 #define IBS_MSR_DC_Linear_Address 0xC0011038
 #define IBS_MSR_DC_Physical_Address 0xC0011039
+#define MSR_CPUID_FEATURES_IBS 0xC0011005
 
 #define IBS_CPUID_LEAF 0x80000001
 
@@ -19,6 +20,13 @@
 // "cAMD" from "AuthenticAMD"
 // might break with weird CPUs
 #define AMD_VENDOR_CHECK 0x444D4163
+
+// MSRC001_1005, bit 42
+SMP_SAFE void enable_ibs() {
+    UINT64 msr = read_msr_stub(MSR_CPUID_FEATURES_IBS);
+    msr |= (1ull<<42);
+    write_msr_stub(MSR_CPUID_FEATURES_IBS, msr);
+}
 
 SMP_SAFE BOOLEAN is_ibs_supported() {
     if (call_cpuid_ecx(0) != AMD_VENDOR_CHECK) {
@@ -44,6 +52,7 @@ void init_ibs_for_context(CoreContext* context) {
 }
 
 SMP_SAFE void init_ibs_on_core(CoreContext* context) {
+    enable_ibs();
     if (!is_ibs_supported()) {
         return;
     }
